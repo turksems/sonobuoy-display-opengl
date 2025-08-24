@@ -1,0 +1,33 @@
+package src;
+
+import model.SonobuoyDataModel;
+import view.MainDisplayPanel;
+import view.SonobuoyPanel;
+
+import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            List<SonobuoyDataModel> models = new ArrayList<>();
+            List<SonobuoyPanel> panels = new ArrayList<>();
+
+            for (int i = 0; i < 8; i++) {
+                SonobuoyDataModel model = new SonobuoyDataModel(i);
+                SonobuoyPanel panel = new SonobuoyPanel(i);
+                model.addObserver(panel);
+                models.add(model);
+                panels.add(panel);
+            }
+
+            JFrame frame = new JFrame("Sonobuoy Display");
+            frame.setUndecorated(true);
+            frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setContentPane(new MainDisplayPanel(panels));
+            frame.setVisible(true);
+        });
+    }
+}
